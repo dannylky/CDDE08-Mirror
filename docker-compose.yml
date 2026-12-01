@@ -1,0 +1,28 @@
+# CDDE08 mirror — local / repo compose.
+# For production deployment on Hostinger use docker-compose.deploy.yml
+# (contains the generated Postgres password; never push it to a repo).
+# Local run: POSTGRES_PASSWORD=... docker compose up --build
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cdde08
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: cdde08
+    volumes:
+      - cdde08_pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432"
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://cdde08:${POSTGRES_PASSWORD}@db:5432/cdde08
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  cdde08_pgdata:
