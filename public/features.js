@@ -18,6 +18,13 @@ function renderItinerary() {
   const sec = document.getElementById("tab-itinerary");
   const data = window.CDDE08_DATA;
   sec.innerHTML = "";
+  // One-page itinerary overview — the only block shown when printing.
+  sec.appendChild(el(`<div class="card" id="print-overview"><h2 style="margin-top:0">🗓️ 行程一頁總覽</h2>
+    <p class="muted">列印本頁時只會印出呢個總覽。路線 A（瀋陽先行）；集合時間／地點單張未列，以 12月21日 SMS 及領隊 12月24日 14:00 後聯絡為準。服務費全程每位 HK$1,360。</p>
+    <table><thead><tr><th>日子</th><th>日期</th><th>城市</th><th>晚餐</th><th>住宿</th></tr></thead>
+    <tbody>${(data.itinerary || []).map((d) =>
+      `<tr><td>Day ${d.n}</td><td>${esc(d.dateLabel || "")}</td><td>${esc(d.city || "")}</td><td>${esc(d.meals?.dinner || "—")}</td><td>${esc(d.hotel || "—")}</td></tr>`).join("")}</tbody></table>
+    <p class="muted">D5–D7 晚餐單張內部有出入（餐食表與逐日文字次序不同），本站跟逐日文字，詳情請向美麗華分行查詢（熱線 8200–2299）。</p></div>`));
   sec.appendChild(el(`<div class="card"><h2 style="margin-top:0">逐日行程 — 路線 A（瀋陽先行）</h2>
     <p>詳細行程按路線 A 編排。路線 B（哈爾濱先行）只作備選概覽；單張並無說明 12月25日出發團用邊條路線，最終次序以旅行社出發前通知為準。</p>
     <p><span class="tag">路線 A：瀋陽先行（主路線）</span><span class="tag route-b">路線 B：哈爾濱先行（備選）</span></p>
@@ -128,8 +135,8 @@ function renderDestinations() {
   const sec = document.getElementById("tab-destinations");
   const data = window.CDDE08_DATA;
   sec.innerHTML = "";
-  sec.appendChild(el(`<div class="card"><h2 style="margin-top:0">目的地</h2>
-    <p>瀋陽、吉林、牡丹江・雪鄉、亞布力、哈爾濱 — 六個目的地，全部來自美麗華單張。</p></div>`));
+  sec.appendChild(el(`<div class="card"><h2 style="margin-top:0">🏔️ 目的地介紹</h2>
+    <p>瀋陽、吉林、牡丹江・雪鄉、亞布力、哈爾濱 — 六個目的地，全部來自美麗華單張。實景相片見「📸 相片集」分頁。</p></div>`));
 
   // Destination x day index
   const idx = el(`<div class="card" id="sec-destination-day-index"><h3>目的地 × 行程日對照</h3><div id="dest-index"></div></div>`);
@@ -189,6 +196,33 @@ function renderFood() {
   if ((data.foodHighlights || []).length) {
     sec.appendChild(el(`<div class="card"><h3>美食亮點</h3><ul>${data.foodHighlights.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>`));
   }
+
+  // Food popularity vote (one vote, changeable / cancellable, this device only)
+  const dishes = data.foodHighlights || [];
+  let myVote = loadLS("food-vote", "");
+  const vc = el(`<div class="card" id="sec-food-vote"><h3>🗳️ 美食人氣投票</h3>
+    <p class="muted">${dishes.length} 樣行程美食，每人投一票，可以改票或者取消；投票只存喺呢部機（localStorage），唔係官方統計。</p>
+    <div id="vote-list"></div>
+    <p class="muted" id="vote-status"></p></div>`);
+  sec.appendChild(vc);
+  function drawVote() {
+    const list = vc.querySelector("#vote-list");
+    list.innerHTML = "";
+    dishes.forEach((dish) => {
+      const on = myVote === dish;
+      const row = el(`<div class="vote-row${on ? " voted" : ""}"><span class="v-name">${esc(dish)}</span>
+        <button class="vote-btn${on ? " on" : ""}">${on ? "✓ 我嘅一票（撳掣取消）" : "投票"}</button></div>`);
+      row.querySelector("button").addEventListener("click", () => {
+        myVote = on ? "" : dish;
+        saveLS("food-vote", myVote);
+        drawVote();
+      });
+      list.appendChild(row);
+    });
+    vc.querySelector("#vote-status").textContent = myVote
+      ? `你而家投咗：${myVote}` : "你未投票，撳任何一味餸嘅「投票」掣即可。";
+  }
+  drawVote();
 }
 
 /* ---------------- costs & terms ---------------- */
@@ -196,7 +230,7 @@ function renderCosts() {
   const sec = document.getElementById("tab-costs");
   const data = window.CDDE08_DATA;
   sec.innerHTML = "";
-  sec.appendChild(el(`<div class="card"><h2 style="margin-top:0">費用・條款</h2>
+  sec.appendChild(el(`<div class="card"><h2 style="margin-top:0">💰 費用・條款</h2>
     <div class="warn"><b>團費總價：單張冇印。</b>本頁唔會列出團費總價。以下費用以單張及條款文件為準。</div>
     <p><b>服務費：全程每位合共 HK$1,360</b>（大小同價；服務費，唔係團費）。單張（2026年11月3日版）列明 HK$1,360；舊版單張曾列 HK$1,260，以最新單張為準。</p>
     <p><b>航班：</b>乘搭中國南方航空（CZ）瀋陽或哈爾濱往返；航班編號／時間單張未列。行李：每人寄艙行李 1 件及手提行李 1 件，重量及體積以交通供應商規定為準（單張無列明公斤數）。</p>

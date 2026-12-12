@@ -1,31 +1,55 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK">
+<html lang="zh-Hant-HK" data-reading="standard">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>東北三省雪鄉冰雪之旅 CDDE08 — 鏡像站</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top">
+<header class="site-head">
   <div class="wrap">
-    <h1>❄️ 東北三省雪鄉冰雪之旅 CDDE08</h1>
-    <div class="sub">美麗華旅遊 · 雪鄉 · 牡丹江 · 亞布力 · 哈爾濱 · 吉林 · 瀋陽 · 直航純玩8天團</div>
-    <div class="meta">出發：<b>2026年12月25日（星期五）</b>　回程：<b>2027年1月1日（星期五）</b>　<span id="hdr-countdown"></span><br>
-    鏡像站版本 <b>v1</b> · 最後更新 2026年12月1日（香港時間） · 內容以美麗華單張為準</div>
+    <p class="head-title">❄️ 東北三省雪鄉冰雪之旅 CDDE08</p>
+    <div class="head-sub">美麗華旅遊 · 直航純玩 8 天團 · 鏡像站（版面與 Muse 空間版 v29 對齊）</div>
+    <div class="meta-row">
+      <span class="pill version">鏡像 v2</span>
+      <span class="pill meta">最後更新：<span id="last-updated">2026年12月12日 15:52（香港時間）</span></span>
+      <span class="pill meta" id="hdr-countdown"></span>
+      <span class="reading-pills" role="group" aria-label="閱讀模式">
+        <span class="rp-label">閱讀模式</span>
+        <button class="read-pill" data-mode="standard">標準</button>
+        <button class="read-pill" data-mode="large">大字</button>
+        <button class="read-pill" data-mode="xl">大字＋高對比</button>
+      </span>
+      <a class="head-link" href="#changelog" onclick="openTab('changelog');return false">📜 更新日誌</a>
+    </div>
   </div>
 </header>
+<div class="wrap">
+  <div class="search-card" role="search">
+    <h2>🔍 全站搜尋</h2>
+    <div class="search-row">
+      <input type="text" id="global-q" placeholder="搜尋行程、景點、詞彙、條款、美食…（例如：霧凇）" aria-label="全站搜尋">
+      <button class="btn secondary" id="global-clear">清除</button>
+    </div>
+    <div id="global-results"><p class="muted">輸入關鍵字，即時搜尋全部內容。</p></div>
+  </div>
+</div>
 <nav class="tabs" aria-label="分頁">
   <div class="wrap" id="tab-bar">
-    <button data-tab="overview" class="active">總覽</button>
-    <button data-tab="itinerary">逐日行程</button>
-    <button data-tab="destinations">目的地</button>
-    <button data-tab="food">美食・酒店</button>
-    <button data-tab="costs">費用・條款</button>
-    <button data-tab="tips">溫馨提示</button>
-    <button data-tab="packing">執喼清單</button>
-    <button data-tab="changelog">更新日誌</button>
+    <button data-tab="overview" class="active">🏠 總覽</button>
+    <button data-tab="itinerary">🗓️ 逐日行程</button>
+    <button data-tab="destinations">🏔️ 目的地介紹</button>
+    <button data-tab="food">🍽️ 美食・酒店</button>
+    <button data-tab="costs">💰 費用・條款</button>
+    <button data-tab="tips">🔔 溫馨提示</button>
+    <button data-tab="packing">🧳 執喼清單</button>
+    <button data-tab="gallery">📸 相片集</button>
+    <button data-tab="changelog">📜 更新日誌</button>
   </div>
 </nav>
 <main>
@@ -36,15 +60,25 @@
   <section class="tab" id="tab-costs"></section>
   <section class="tab" id="tab-tips"></section>
   <section class="tab" id="tab-packing"></section>
+  <section class="tab" id="tab-gallery"></section>
   <section class="tab" id="tab-changelog"></section>
 </main>
-<footer>
-  <p>本鏡像站為 Muse 空間「東北三省雪鄉冰雪之旅 CDDE08」嘅獨立重建版本（鏡像 v1），內容只來自美麗華旅行社公開單張及已上載嘅參考文件。行程、餐食、酒店、費用及條款以旅行社最新公布為準；標明「一般建議／一般背景資料」嘅內容並非旅行社行程資料。鏡像站唔會自動跟隨 Muse 空間嘅每日改進，更新需手動重新部署。</p>
-  <p>參考文件：<a href="/docs/Insurance_detail.pdf" download>Chubb 旅遊保險條款（PDF）</a>。旅行團收據唔喺鏡像站提供，請喺 Muse 空間查閱。</p>
+<footer class="site-foot">
+  <div class="foot-card">
+    <div class="foot-ver">
+      <span class="pill version">鏡像 v2</span>
+      <span class="pill meta">最後更新：<span class="last-updated-mirror">2026年12月12日 15:52（香港時間）</span></span>
+    </div>
+    <p>本鏡像站為 Muse 空間「東北三省雪鄉冰雪之旅 CDDE08」嘅獨立重建版本，內容只來自美麗華旅行社公開單張及已上載嘅參考文件。行程、餐食、酒店、費用及條款以旅行社最新公布為準；標明「一般建議／一般背景資料」嘅內容並非旅行社行程資料。鏡像站唔會自動跟隨 Muse 空間嘅每日改進，更新需手動重新部署。</p>
+    <p>資料來源：<a href="https://www.hkmiramartravel.com/Tour/PDF/CDDE08_DEC.pdf" target="_blank" rel="noopener">美麗華 CDDE08 行程單張（PDF）</a> · <a href="https://www.hkmiramartravel.com/Anniversary_long/PDF/TandC.pdf" target="_blank" rel="noopener">條款及細則（PDF）</a> · <a href="/docs/Insurance_detail.pdf" download>Chubb 旅遊保險條款（PDF）</a> · 相片：<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> 公開授權實景相片（美食為菜式示意圖、酒店為同級代表圖）。</p>
+    <p>旅行團收據唔喺鏡像站提供，請喺 Muse 空間查閱。</p>
+  </div>
 </footer>
 <script src="/data.js"></script>
+<script src="/photos.js"></script>
 <script src="/app.js"></script>
 <script src="/features.js"></script>
+<script src="/gallery.js"></script>
 <script src="/tips.js"></script>
 </body>
 </html>

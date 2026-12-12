@@ -158,3 +158,115 @@ Read these before treating the mirror as identical to the Muse space:
   `cdde08.dannylky.cloud`, and that a redeploy preserves the Postgres
   volume. The repo does not exist yet, so the clone-on-start step could
   not be exercised end-to-end.
+
+---
+
+## Mirror v2 — style & layout aligned with the Muse space (v29) — 2026-12-12
+
+Frontend-only restyle. `server.js`, the packing API, all tour content and
+facts are unchanged from v1 (service fee HK$1,360, D5–D7 dinner-conflict
+flag, no 23KG claim, hotline 8200–2299). localStorage keys keep the
+`cdde08-mirror-` prefix. New files: `public/photos.js` (hero + gallery
+data) and `public/gallery.js` (📸 相片集 tab).
+
+What changed:
+
+- Design tokens matched to the space: `--bg #eaf3fa`, `--surface #ffffff`,
+`--surface-alt #f0f7fc`, `--text #14324a`, `--dim #52708a`,
+`--border #cfe2ef`, `--accent #1d7fb8`, `--accent-strong #0d5a8a`,
+`--gold #c07f10`, `--red #c2402f`, `--night #0d2137`; 24px-radius cards,
+~1024px centred column; `Noto Serif TC` display + `Noto Sans TC` body
+(Google Fonts with system fallbacks); progress bars gradient
+`#1d7fb8 → #7cc4e8`; temperature bar on a −24..0 scale (layering advisor);
+dark-mode palette via `prefers-color-scheme` (bg `#0a1a2b`, surface
+`#12293f`, accent `#5db9ec`, gold `#f2b544`).
+- Header meta row: gold 鏡像 v2 pill, last-updated line, live countdown
+pill, reading-mode pills （標準／大字／大字＋高對比， persisted as
+`cdde08-mirror-reading-mode`), changelog link. Global search card under
+the header (searches itinerary, destinations, vocabulary, terms, food,
+sights; results jump to the tab/section).
+- Sticky pill tab bar, NINE tabs in the space's order: 🏠 總覽，
+🗓️ 逐日行程， 🏔️ 目的地介紹， 🍽️ 美食・酒店， 💰 費用・條款，
+🔔 溫馨提示， 🧳 執喼清單， 📸 相片集， 📜 更新日誌. Active tab is a
+solid dark-navy pill.
+- 總覽 hero: full-width Xuexiang winter-night photo with navy gradient
+overlay, CSS snowfall animation, gold + translucent badges, serif white
+H1, four frosted-glass countdown cells （日／時／分／秒） ticking live to
+2026-12-25T00:00+08:00, route strip （香港→瀋陽→吉林→牡丹江・雪鄉→
+亞布力→哈爾濱→瀋陽→香港）. The header countdown pill shows the same
+live figures so the two never disagree.
+- 📸 相片集： filter pills （全部／景點／美食／酒店／行程， active =
+accent blue) + grid of 35 photos (8 itinerary + 7 destination + 13 food
++ 7 hotel), all real photos from Wikimedia Commons, each URL verified
+HTTP 200 on 2026-12-12. Honesty note in-tab: food photos are
+illustrative of the dish type, hotel photos are representative of the
+grade; the Diaoshuilou Falls photo is captioned as summer-shot (the
+tour sees the frozen falls).
+- 美食人氣投票 added to the food tab (the space has it; v1 mirror did
+not): 13 dishes, one vote per visitor, changeable/cancellable, stored
+only on the device (`cdde08-mirror-food-vote`).
+- Print stylesheet: printing shows only the one-page itinerary overview
+block (`#print-overview`, top of the itinerary tab).
+- Dark-navy footer card repeating version + last-updated + source links
+(Miramar leaflet/terms PDFs, insurance PDF, Wikimedia Commons).
+- Changelog tab: v2 entry with 前往內容 jump links; v1 entry kept.
+
+### Photo sources (Wikimedia Commons file pages)
+
+Hero: 中國雪鄉・雪蘑菇木屋夜景 — File:Xuexiang 7.jpg.
+行程 (8): 沈阳故宫大政殿2019.jpg; 吉林雾凇 Frosty Pines in Jilin -
+panoramio.jpg; Jingpo Lake Winter.jpg; Xuexiang 1.jpg; Harbin Ice and
+Snow Festival 2013.jpg; Zhongyang Street, Central Street, Harbin
+06.01.2026.jpg; 2011 Harbin Sun Island International Snow Sculpture
+EXPO 04.JPG; Frozen Songhua River.jpg.
+景點 (7): Harbin Ice & Snow Festival 2026 - Saint Sophia Cathedral.jpg;
+Mukden Palace 01.jpg; Diaoshuilou Waterfall 吊水樓瀑布 - panoramio.jpg;
+Chinese Baroque Street Harbin.jpg; Yabuli Ski Resort.jpg;
+Xuexiang 3.jpg; Snow and Ice World festival in Harbin, China
+(3237678193).jpg.
+美食 (13): Peking duck by Mr Wabu in Beijing.jpg; Shanghai hot
+pots-20150518-RM-102531.jpg; Steamed Fish Head with Diced Chili
+(20150726122046).jpg; Doongji Cold Noodles 20210817 001.jpg; Lulaosan
+Daguotai Iron Pot Stew restaurant at Weishanzhuang
+(20221017135047).jpg; Guobaorou at Zhenbutong, Changchun
+(20220826174428).jpg; King crab in Kirkenes.jpg; Barbecue skewers.jpg;
+China Harbin Chunbing Pancakes.jpg; Suan cai pork stew.jpg;
+Ice Lolly.jpg; AfternoonTea.JPG; Jiaozi GS CN.jpg.
+酒店 (7): Lobby hall with couches and chandelier at The Fullerton Bay
+Hotel Singapore.jpg; A bedroom of the Grand Hotel Campo dei Fiori.jpg;
+2025.07.13 Interior bedroom Hotel Hlybokae 01.jpg; Breakfast buffet
+Marriott Hotel Lima 01.jpg; Restaurant room of Amantaka luxury Resort
+& Hotel in Luang Prabang Laos.jpg; Canopy bed of Amantaka Suite in
+Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg; Sheraton
+Hotel, Edinburgh - geograph.org.uk - 6274924.jpg.
+Full URLs are in `public/photos.js` (each entry links its Commons file
+page as the source).
+
+### v2 QA log (local, 2026-12-12)
+
+- App run locally without `DATABASE_URL` (JSON fallback) on port 3108.
+- Playwright (VM-local Chromium), desktop 1280px + mobile 390px:
+**zero console/page errors** on both; all 9 tabs render with content;
+countdown shows 4 cells and the seconds tick; packing tab shows 29
+items at 0/29, a toggle persisted through the API and a page reload
+(1/29), toggled back to 0/29 (API GET confirms 0/29 at the end);
+global search 「霧凇」 returned 5 results; gallery shows 35 photos and
+filter counts match （景點 7, 美食 13, 酒店 7, 行程 8); food vote
+renders 13 rows; `@media print` rule present and `#print-overview`
+exists at the top of the itinerary tab; reading-mode pill switches
+`data-reading` and persists across reload.
+- Environment note: this VM's Chromium cannot CONNECT through the
+egress proxy (ERR_TUNNEL_CONNECTION_FAILED), so for the QA run
+external resources (Wikimedia images, Google Fonts) were fetched
+through the working proxy path and fulfilled via request interception
+— the image bytes are the real ones from the live URLs, all 36 of
+which were separately verified HTTP 200 with curl. On any normal
+browser the URLs load directly.
+- One inconsistency found and fixed during QA: the header pill used
+calendar-day counting (13 日） while the hero used elapsed-time
+counting (12 日） — the header pill now shows the same live countdown
+as the hero.
+- Screenshots: `~/workspace/hostinger/cdde08-restyle-qa/`
+(overview-desktop.png, overview-mobile.png, itinerary-desktop.png,
+gallery-desktop.png). QA server stopped and test `data/` removed
+afterwards.

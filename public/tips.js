@@ -5,7 +5,7 @@ function renderTips() {
   const sec = document.getElementById("tab-tips");
   const data = window.CDDE08_DATA;
   sec.innerHTML = "";
-  sec.appendChild(el(`<div class="card"><h2 style="margin-top:0">溫馨提示</h2>
+  sec.appendChild(el(`<div class="card"><h2 style="margin-top:0">🔔 溫馨提示</h2>
     <p>以下全部屬一般保暖／安全／準備建議，<b>非旅行社資料</b>，實際以當日天氣同領隊提示為準。內容唔係醫療建議；如有不適，請停止活動並諮詢專業人士。</p></div>`));
 
   // Layering advisor
@@ -18,6 +18,8 @@ function renderTips() {
       <div><label>風勢</label><select id="ly-wind"><option>無風</option><option selected>微風</option><option>大風</option></select></div>
       <div><label>戶外逗留時間</label><select id="ly-time"><option>短（1 小時內）</option><option selected>中（1–3 小時）</option><option>長（3 小時以上）</option></select></div>
     </div>
+    <div class="temp-bar" aria-hidden="true"><div class="t-marker" id="ly-marker" style="left:16%"></div></div>
+    <div class="temp-scale"><span>-24°C</span><span>氣溫刻度</span><span>0°C</span></div>
     <div class="result-box" id="ly-result"></div></div>`);
   sec.appendChild(layer);
   function calcLayer() {
@@ -31,6 +33,9 @@ function renderTips() {
     const extra = wind === "大風" || time.startsWith("長") ? "；加防風外層、暖包同埋預留回暖時間" : "";
     layer.querySelector("#ly-result").innerHTML =
       `<b>建議：${layers}</b> — 底層排汗、中層保暖（抓絨／羽絨）、外層防風防水；頭、頸、手、腳配件齊全（冷帽、頸巾、手套、厚襪、防滑鞋）${extra}。`;
+    const mid = t === 0 ? -2 : t === -10 ? -10 : t === -20 ? -20 : -27;
+    const pos = Math.max(0, Math.min(100, ((Math.max(-24, mid) + 24) / 24) * 100));
+    layer.querySelector("#ly-marker").style.left = pos + "%";
   }
   layer.querySelectorAll("select").forEach((s) => s.addEventListener("change", calcLayer));
   calcLayer();
@@ -207,8 +212,18 @@ function renderTips() {
 function renderChangelog() {
   const sec = document.getElementById("tab-changelog");
   sec.innerHTML = "";
-  sec.appendChild(el(`<div class="card"><h2 style="margin-top:0">更新日誌</h2>
-    <p class="muted">鏡像站版本 v1（2026年12月1日）。鏡像站凍結喺呢個版本，唔會自動跟隨 Muse 空間嘅每日改進；如要更新，需手動重新部署。</p></div>`));
+  sec.appendChild(el(`<div class="card"><h2 style="margin-top:0">📜 更新日誌</h2>
+    <p class="muted">鏡像站現行版本 v2。鏡像站唔會自動跟隨 Muse 空間嘅每日改進；如要更新，需手動重新部署。</p></div>`));
+  sec.appendChild(el(`<div class="card"><h3>v2 — 2026年12月12日（香港時間）</h3>
+    <ul>
+      <li>樣式與排版對齊空間版 v29：冰藍主題色票、襯線標題字體、24px 圓角卡片、深海軍藍膠囊分頁列。</li>
+      <li>新增 📸 相片集分頁：35 張 Wikimedia Commons 真實相片（行程 8、景點 7、美食 13、酒店 7），附分類篩選；美食相註明為菜式示意圖、酒店相註明為同級代表圖。</li>
+      <li>總覽新增雪鄉夜景主視覺（落雪動畫＋毛玻璃即時倒數 日／時／分／秒＋路線帶）。</li>
+      <li>頁首新增版本列、閱讀模式（標準／大字／大字＋高對比）同全站搜尋；分頁增至 9 個。</li>
+      <li>新增美食人氣投票（每人一票、可改可取消，只存本機）同列印版行程一頁總覽。</li>
+      <li>內容與事實不變：服務費 HK$1,360、D5–D7 晚餐出入提示、執喼清單 29 項伺服器同步等全部保留。</li>
+    </ul>
+    <p class="muted">前往內容：<a href="#gallery" onclick="openTab('gallery');return false">📸 相片集</a> · <a href="#overview" onclick="openTab('overview');return false">🏠 總覽（新主視覺）</a> · <a href="#food" onclick="openTab('food');return false">🍽️ 美食・酒店（投票）</a></p></div>`));
   sec.appendChild(el(`<div class="card"><h3>v1 — 2026年12月1日（香港時間）</h3>
     <ul>
       <li>鏡像站首次建立：8 個分頁（總覽、逐日行程、目的地、美食・酒店、費用・條款、溫馨提示、執喼清單、更新日誌）。</li>
